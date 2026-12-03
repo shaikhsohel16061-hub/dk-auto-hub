@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DK AUTO HUB</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+
+            font-family:Arial, sans-serif;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.80),
+                rgba(0,0,0,0.85)
+            ),
+            url("/static/uploads/bmw-dark.jpg");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            height:100vh;
+        }
+
+        .card{
+
+            width:550px;
+
+            padding:40px;
+
+            text-align:center;
+
+            background:rgba(15,15,15,0.55);
+
+            border-radius:25px;
+
+            backdrop-filter:blur(12px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            box-shadow:0 0 30px rgba(0,191,255,0.5);
+
+            animation:floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+
+            0%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(-10px);
+            }
+
+            100%{
+                transform:translateY(0);
+            }
+
+        }
+
+        h1{
+
+            color:#00BFFF;
+
+            font-size:65px;
+
+            text-shadow:
+            0 0 10px #00BFFF,
+            0 0 20px #00BFFF,
+            0 0 40px #005eff,
+            0 0 80px #005eff;
+
+            animation:glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+
+            from{
+                text-shadow:0 0 10px #00BFFF;
+            }
+
+            to{
+                text-shadow:
+                0 0 30px #00BFFF,
+                0 0 60px #005eff;
+            }
+
+        }
+
+        p{
+            color:white;
+        }
+
+        .motto{
+
+            color:#00BFFF;
+
+            font-size:20px;
+
+            font-weight:bold;
+
+            letter-spacing:2px;
+
+            text-shadow:0 0 10px #00BFFF;
+        }
+
+        form{
+            width:100%;
+        }
+
+        input{
+
+            width:95%;
+
+            padding:15px;
+
+            margin-top:15px;
+
+            border:none;
+
+            border-radius:8px;
+
+            font-size:16px;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-top:20px;
+
+            border:none;
+
+            border-radius:10px;
+
+            font-size:18px;
+
+            color:white;
+
+            font-weight:bold;
+
+            background:linear-gradient(
+                90deg,
+                #00BFFF,
+                #005eff
+            );
+
+            cursor:pointer;
+        }
+
+        button:hover{
+
+            box-shadow:0 0 20px #00BFFF;
+        }
+
+        .footer{
+
+            margin-top:20px;
+
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>DK AUTO HUB</h1>
+
+    <p>Premium Used Car Marketplace</p>
+
+    <p class="motto">
+        Luxury • Performance • Trust
+    </p>
+
+    <p>Auto Nagar, Nizamabad</p>
+
+    <form method="POST">
+
+        <input
+        type="text"
+        name="name"
+        placeholder="Enter Full Name"
+        required>
+
+        <input
+        type="text"
+        name="mobile"
+        placeholder="Enter Mobile Number"
+        required>
+
+        <button type="submit">
+            ENTER WEBSITE
+        </button>
+
+    </form>
+
+    <div class="footer">
+
+        <p>📞 7989957721</p>
+
+        <p>
+            DK AUTO HUB<br>
+            Auto Nagar, Nizamabad<br>
+            Telangana, India
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

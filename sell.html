@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Sell Your Car - DK AUTO HUB</title>
+
+<style>
+
+body{
+
+    margin:0;
+    padding:40px;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.80),
+        rgba(0,0,0,0.90)
+    ),
+    url("/static/uploads/bmw-dark.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    font-family:Arial, sans-serif;
+
+    color:white;
+}
+
+.form-box{
+
+    max-width:800px;
+
+    margin:auto;
+
+    padding:40px;
+
+    background:rgba(15,15,15,0.60);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 30px rgba(0,191,255,0.4);
+}
+
+h1{
+
+    text-align:center;
+
+    color:#00BFFF;
+
+    font-size:50px;
+
+    text-shadow:
+    0 0 10px #00BFFF,
+    0 0 25px #00BFFF,
+    0 0 50px #005eff;
+}
+
+p{
+    text-align:center;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    box-sizing:border-box;
+
+    font-size:16px;
+}
+
+textarea{
+
+    min-height:120px;
+
+    resize:vertical;
+}
+
+.file-upload{
+
+    margin-top:15px;
+
+    background:white;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    color:black;
+}
+
+button{
+
+    width:100%;
+
+    padding:18px;
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    color:white;
+
+    cursor:pointer;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00BFFF,
+        #005eff
+    );
+}
+
+button:hover{
+
+    box-shadow:
+    0 0 25px #00BFFF;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h1>SELL YOUR CAR</h1>
+
+<p>Submit your vehicle for review by DK AUTO HUB</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input
+type="text"
+name="car_model"
+placeholder="Car Model"
+required>
+
+<input
+type="text"
+name="reg_year"
+placeholder="Registration Year"
+required>
+
+<input
+type="text"
+name="location"
+placeholder="Location"
+required>
+
+<input
+type="number"
+name="asking_price"
+placeholder="Asking Price"
+required>
+
+<input
+type="number"
+name="final_price"
+placeholder="Expected Final Price"
+required>
+
+<textarea
+name="description"
+placeholder="Vehicle Description">
+</textarea>
+
+<input
+class="file-upload"
+type="file"
+name="photo"
+required>
+
+<button type="submit">
+
+🚗 SUBMIT REQUEST
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

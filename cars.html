@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DK AUTO HUB - Cars</title>
+</head>
+<body>
+
+<h1>Available Cars</h1>
+
+{% for car in vehicles %}
+
+<div style="
+border:1px solid #ccc;
+padding:20px;
+margin:20px;
+width:350px;">
+
+    <img
+src="/static/uploads/{{ car[9] }}"
+width="300"
+onerror="this.style.display='none'">
+
+    <h2>{{ car[4] }}</h2>
+
+    <p>Year: {{ car[5] }}</p>
+
+    <p>Price: ₹{{ car[8] }}</p>
+
+    <p>Location: {{ car[6] }}</p>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
