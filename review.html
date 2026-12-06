@@ -1,68 +1,97 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 
-<title>Vehicle Review</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
+    <title>Vehicle Review - DK AUTO HUB</title>
 
-body{
-    background:#0f172a;
-    color:white;
-    font-family:Arial;
-    padding:30px;
-}
+    <style>
 
-.container{
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial,sans-serif;
+            padding:20px;
+            margin:0;
+        }
 
-    max-width:900px;
+        .container{
+            max-width:900px;
+            margin:auto;
+            background:rgba(20,20,20,.85);
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,191,255,.3);
+        }
 
-    margin:auto;
+        h1,h2,h3{
+            color:#00BFFF;
+        }
 
-    background:rgba(20,20,20,.8);
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+        }
 
-    padding:30px;
+        input,
+        textarea{
+            width:100%;
+            padding:12px;
+            margin-top:8px;
+            border:none;
+            border-radius:10px;
+            box-sizing:border-box;
+            font-size:16px;
+        }
 
-    border-radius:20px;
-}
+        textarea{
+            min-height:120px;
+        }
 
-input,
-textarea{
+        button{
+            width:100%;
+            padding:15px;
+            background:#00BFFF;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            margin-top:15px;
+        }
 
-    width:100%;
+        button:hover{
+            opacity:.9;
+        }
 
-    padding:12px;
+        .main-image{
+            width:100%;
+            max-width:500px;
+            border-radius:15px;
+            margin-top:20px;
+        }
 
-    margin-top:10px;
+        .gallery{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            margin-top:20px;
+        }
 
-    margin-bottom:15px;
-}
+        .gallery img{
+            width:200px;
+            border-radius:10px;
+        }
 
-button{
+        hr{
+            margin:25px 0;
+        }
 
-    width:100%;
-
-    padding:15px;
-
-    background:#00BFFF;
-
-    color:white;
-
-    border:none;
-
-    font-size:18px;
-
-    cursor:pointer;
-}
-
-img{
-
-    max-width:300px;
-
-    margin-top:20px;
-}
-
-</style>
+    </style>
 
 </head>
 
@@ -70,76 +99,88 @@ img{
 
 <div class="container">
 
-<h1>Vehicle Review</h1>
+    <h1>Vehicle Review</h1>
 
-<form method="POST">
+    <form method="POST">
 
-<label>Car Model</label>
-<input name="car_model" value="{{ vehicle[3] }}">
+        <label>Car Model</label>
+        <input
+        name="car_model"
+        value="{{ vehicle[3] }}">
 
-<label>Year</label>
-<input name="reg_year" value="{{ vehicle[4] }}">
+        <label>Year</label>
+        <input
+        name="reg_year"
+        value="{{ vehicle[4] }}">
 
-<label>Location</label>
-<input name="location" value="{{ vehicle[5] }}">
+        <label>Location</label>
+        <input
+        name="location"
+        value="{{ vehicle[5] }}">
 
-<label>Description</label>
-<textarea name="description">{{ vehicle[6] }}</textarea>
+        <label>Description</label>
+        <textarea
+        name="description">{{ vehicle[6] }}</textarea>
 
-<label>Selling Price</label>
-<input name="selling_price" value="{{ vehicle[8] }}">
+        <label>Selling Price</label>
+        <input
+        name="selling_price"
+        value="{{ vehicle[8] }}">
 
-<img
-src="/static/uploads/{{ vehicle[9] }}">
+        <img
+        class="main-image"
+        src="/static/uploads/{{ vehicle[9] }}"
+        onerror="this.style.display='none'">
 
-<hr>
+        <button
+        type="submit"
+        name="action"
+        value="save">
+        💾 SAVE CHANGES
+        </button>
 
-<h2>Additional Photos</h2>
+    </form>
 
-<form method="POST" enctype="multipart/form-data">
+    <hr>
 
-    <input
-    type="file"
-    name="extra_photo">
+    <h2>📸 Upload Additional Photos</h2>
 
-    <button
-type="submit"
-name="action"
-value="upload">
+    <form method="POST" enctype="multipart/form-data">
 
-Upload Photo
+        <input
+        type="hidden"
+        name="action"
+        value="upload">
 
-</button>
+        <input
+        type="file"
+        name="extra_photo"
+        required>
 
-</form>
-<hr>
+        <button type="submit">
+            📤 Upload Additional Photo
+        </button>
 
-<h3>Uploaded Review Photos</h3>
+    </form>
 
-{% for photo in extra_photos %}
+    <hr>
 
-<img
-src="/static/uploads/{{ photo[2] }}"
-width="250"
-style="margin:10px;border-radius:10px;">
+    <h3>🖼 Uploaded Review Photos</h3>
 
-<br><br>
+    <div class="gallery">
 
-{% endfor %}
-<br><br>
+        {% for photo in extra_photos %}
 
-<button
-type="submit"
-name="action"
-value="save">
+        <img
+        src="/static/uploads/{{ photo[2] }}"
+        onerror="this.style.display='none'">
 
-SAVE CHANGES
+        {% endfor %}
 
-</button>
-
-</form>
+    </div>
 
 </div>
 
 </body>
+
 </html>
