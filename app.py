@@ -430,6 +430,30 @@ def approve(req_id):
     conn.close()
 
     return redirect("/inventory")
+# ==================================
+# DELETE SELL REQUEST
+# ==================================
+
+@app.route("/delete/<int:req_id>")
+def delete_listing(req_id):
+
+    if not session.get("admin"):
+        return redirect("/admin-login")
+
+    conn = sqlite3.connect(DB_NAME)
+
+    conn.execute(
+        """
+        DELETE FROM sell_requests
+        WHERE id=?
+        """,
+        (req_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect("/admin")
 
 
 # ==================================
@@ -530,6 +554,20 @@ def admin():
             RELEASE FOR SALE
         </button>
         </a>
+        <a href="/delete/{row[0]}">
+
+<button style="
+background:red;
+color:white;
+padding:10px;
+border:none;
+margin-left:10px;">
+
+DELETE LISTING
+
+</button>
+
+</a>
 
         <br><br>
 
@@ -545,7 +583,30 @@ def admin():
 
     return html
 
+# ==================================
+# DELETE INVENTORY VEHICLE
+# ==================================
 
+@app.route("/delete-inventory/<int:vehicle_id>")
+def delete_inventory(vehicle_id):
+
+    if not session.get("admin"):
+        return redirect("/admin-login")
+
+    conn = sqlite3.connect(DB_NAME)
+
+    conn.execute(
+        """
+        DELETE FROM inventory
+        WHERE id=?
+        """,
+        (vehicle_id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect("/inventory")
 # ==================================
 # INVENTORY
 # ==================================
@@ -589,6 +650,23 @@ width="300">
 <b>Location:</b> {row[6]}<br>
 
 <b>Status:</b> {row[10]}<br>
+<a href="/delete-inventory/{row[0]}">
+
+<button style="
+background:red;
+color:white;
+padding:8px;
+border:none;
+margin-top:10px;">
+
+DELETE VEHICLE
+
+</button>
+
+</a>
+
+<br><br>
+
 
 <hr>
 """
