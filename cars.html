@@ -1,36 +1,171 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title>DK AUTO HUB - Cars</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>DK AUTO HUB</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#08142f;
+color:white;
+font-family:Arial,sans-serif;
+padding:15px;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+color:#00BFFF;
+}
+
+.card{
+background:#1b2945;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:25px;
+box-shadow:0 0 20px rgba(0,191,255,.35);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.content{
+padding:20px;
+}
+
+.content h2{
+margin-bottom:15px;
+}
+
+.content p{
+margin-bottom:10px;
+}
+
+.price{
+color:#00BFFF;
+font-size:28px;
+font-weight:bold;
+margin-top:15px;
+}
+
+.btn{
+display:block;
+text-decoration:none;
+text-align:center;
+padding:15px;
+margin-top:10px;
+border-radius:10px;
+font-weight:bold;
+color:white;
+}
+
+.call{
+background:#007bff;
+}
+
+.whatsapp{
+background:#25D366;
+}
+
+@media(max-width:768px){
+
+.card{
+width:100%;
+}
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h1>Available Cars</h1>
+<h1>🚗 DK AUTO HUB</h1>
+<div style="text-align:center;margin-bottom:20px;">
+
+<a
+href="/home"
+style="
+display:inline-block;
+padding:12px 20px;
+background:#00BFFF;
+color:white;
+text-decoration:none;
+border-radius:10px;">
+🏠 Home
+</a>
+
+</div>
 
 {% for car in vehicles %}
 
-<div style="
-border:1px solid #ccc;
-padding:20px;
-margin:20px;
-width:350px;">
+<div class="card">
 
-    <img
+<a target="_blank"
+href="/static/uploads/{{ car[9] }}">
+
+<img
 src="/static/uploads/{{ car[9] }}"
-width="300"
-onerror="this.style.display='none'">
+onerror="this.src='/static/uploads/bmw-dark.jpg'">
 
-    <h2>{{ car[4] }}</h2>
+</a>
 
-    <p>Year: {{ car[5] }}</p>
+<div class="content">
 
-    <p>Price: ₹{{ car[8] }}</p>
+<h2>{{ car[4] }}</h2>
 
-    <p>Location: {{ car[6] }}</p>
+<p>📅 Year: {{ car[5] }}</p>
+
+<p>⛽ Fuel Type: Diesel</p>
+
+<p>⚙️ Transmission: Manual</p>
+
+<p>🛣️ KM Driven: 45000 KM</p>
+
+<p>👤 Owner: 1st Owner</p>
+
+<p>📍 Location: {{ car[6] }}</p>
+
+<p>📝 {{ car[7] }}</p>
+
+<div class="price">
+₹{{ car[8] }}
+</div>
+
+<a
+href="tel:7989957721"
+class="btn call">
+📞 Call Us
+</a>
+
+<a
+href="https://wa.me/917989957721"
+target="_blank"
+class="btn whatsapp">
+💬 WhatsApp Us
+</a>
+
+</div>
 
 </div>
 
 {% endfor %}
 
 </body>
+
 </html>
